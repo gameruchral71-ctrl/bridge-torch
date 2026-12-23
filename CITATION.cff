@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or result, please cite it as below. It has not been peer-reviewed."
+title: "Bridge and torch with crossing times 1, 2, ..., n: a closed formula for every bridge capacity"
+type: software
+authors:
+  - family-names: Nyam-Osor
+    given-names: Uchral
+license: MIT
+repository-code: "https://github.com/gameruchral71-ctrl/bridge-torch"
+abstract: >-
+  A closed formula for the bridge and torch problem with crossing times 1..n and any
+  bridge capacity c >= 3, with exact programs that check it. The mathematics and code were
+  produced by Claude (Anthropic's AI model) in a project directed by Uchral Nyam-Osor.

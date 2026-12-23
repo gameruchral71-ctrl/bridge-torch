@@ -1,3 +1,5 @@
+# Window inequalities Q_j(a) >= sigma_j, exact.  Usage: python3 qtable.py [cmin=4 [cmax=60]]
+# The paper's range is c <= 300 (python3 qtable.py 4 300, several minutes).
 from fractions import Fraction as F
 import sys
 def ut(c,i):  # periodic extension
@@ -29,6 +31,12 @@ def check(c):
         if mins[j]<0: return False,mins
     return True,mins
 if __name__=='__main__':
-    for c in range(int(sys.argv[1]),int(sys.argv[2])+1):
+    c0=int(sys.argv[1]) if len(sys.argv)>1 else 4
+    c1=int(sys.argv[2]) if len(sys.argv)>2 else 60
+    allok=True
+    for c in range(c0,c1+1):
         ok,m=check(c)
+        allok&=ok
         if not ok or c%25==0 or c<12: print(c,ok,{j:str(v) for j,v in m.items()})
+    print('WINDOW CHECK','PASSED' if allok else 'FAILED','for',c0,'<= c <=',c1)
+    sys.exit(0 if allok else 1)

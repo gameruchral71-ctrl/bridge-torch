@@ -1,6 +1,7 @@
 # Exhaustive check (exact arithmetic, doubled) that weights u are dual-feasible:
 # for every set T of 1..c people: sum_T u <= max T + 9/2 (forward trips)
 # and for every set R: sum_R u - (9/2)|R| + (9/2)(|R|-1) >= -max R, i.e. sum_R u >= 9/2 - max R (return trips).
+# Usage: python3 verify_dual.py [cmax=16 [mult=10]]   (all c <= cmax, n <= mult*c)
 import sys
 from fractions import Fraction as F
 def weights(c,n):
@@ -27,6 +28,12 @@ def check(c,n):
             if acc< F(9,2)-M: return ('R',M,s)
     return None
 if __name__=='__main__':
-    for c in range(3,int(sys.argv[1])+1):
-        r=check(c,int(sys.argv[2])*c)
+    cmax=int(sys.argv[1]) if len(sys.argv)>1 else 16
+    mult=int(sys.argv[2]) if len(sys.argv)>2 else 10
+    ok=True
+    for c in range(3,cmax+1):
+        r=check(c,mult*c)
+        ok&= r is None
         print(c,'feasible' if r is None else r)
+    print('DUAL WEIGHTS CHECK','PASSED' if ok else 'FAILED')
+    sys.exit(0 if ok else 1)

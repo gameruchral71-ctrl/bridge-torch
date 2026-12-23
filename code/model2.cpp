@@ -17,6 +17,7 @@ ll nomcost(int k,ll D,int need){
   return best;
 }
 int main(int argc,char**argv){
+  if(argc!=3){fprintf(stderr,"usage: model2 c N\n");return 2;}
   c=atoi(argv[1]);N=atoi(argv[2]);
   vector<ll> ans(N+1,INF);
   for(int n=1;n<=min(N,c);n++) ans[n]=n;
@@ -24,10 +25,6 @@ int main(int argc,char**argv){
     int S=N-k; if(S<1) break;
     bool clamp=(k>=3);
     int Emin = clamp? -(2*k+2) : -(S+2);
-    int Emax = 2*N+5; // E can rise via mixed blocks; bound
-    if(clamp) Emax = (k-1)*(S+1); // rough
-    // E range large when many mixed blocks with j>=2; cap Emax for memory: mixed blocks count <= S
-    int Er = Emax-Emin+1;
     // to limit memory, store per pos a map? use vector sized (k+1)*Er*3 per pos, roll? need all pos. Use hashmap per pos.
     vector<unordered_map<ll,ll>> dp(S+1);
     auto key=[&](int lj,int E,int ck){return ((ll)lj*10000019LL+(E+2000000))*3+ck;};
@@ -58,5 +55,6 @@ int main(int argc,char**argv){
       dp[p].clear(); dp[p].rehash(0);
     }
   }
-  for(int n=1;n<=N;n++) printf("%lld ",ans[n]); printf("\n");
+  for(int n=1;n<=N;n++) printf("%lld ",ans[n]);
+  printf("\n");
 }

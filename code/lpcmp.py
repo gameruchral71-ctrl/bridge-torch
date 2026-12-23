@@ -1,8 +1,10 @@
-import subprocess,sys,math
+# Compare ceil(LP relaxation) with exact T_c(n).  Usage: python3 lpcmp.py c N
+import sys,math
+from dp import exact_T
 from colgen import solve
 from fractions import Fraction as F
 c=int(sys.argv[1]); N=int(sys.argv[2])
-T=[None]+list(map(int,subprocess.check_output(['./model2',str(c),str(N)]).split()))
+T=exact_T(c,N)
 bad=[]
 for n in range(c+1,N+1):
     f=solve(n,c)[0]; L=F(f).limit_denominator(1000)

@@ -1,8 +1,8 @@
 # Explicit optimal bags (forward trips) for the base window 5c-5 <= n <= 7c-6, c >= 8,
 # a schedule realizer, and verification against the closed formula.
+# Usage: python3 bags.py [cmin=8 [cmax=40 [real]]]   ("real" also builds and replays each crossing sequence)
 import sys
 from formula import Tf
-from functools import lru_cache
 def family(n,c):
     e=n-5*c
     if e==-5: k,t,a=2,c-3,{1:0,2:2}
@@ -87,7 +87,10 @@ def seq_cost(seq,n,c):
     assert not near and side==1
     return tot
 if __name__=='__main__':
-    c0,c1=int(sys.argv[1]),int(sys.argv[2]); real=len(sys.argv)>3
+    c0=int(sys.argv[1]) if len(sys.argv)>1 else 8
+    c1=int(sys.argv[2]) if len(sys.argv)>2 else 40
+    real=len(sys.argv)>3
+    if c0<8: sys.exit('bags.py covers c >= 8; use smallc.py for 3 <= c <= 7')
     for c in range(c0,c1+1):
         for n in range(5*c-5,7*c-5):
             k,t,a=family(n,c); bag=build_bag(n,c,k,t,a)
