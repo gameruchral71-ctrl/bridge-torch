@@ -3,13 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 int n,c; 
-int main(int argc,char**argv){n=atoi(argv[1]);c=atoi(argv[2]);
+int main(int argc,char**argv){if(argc!=3){fprintf(stderr,"usage: dij n c\n");return 2;} n=atoi(argv[1]);c=atoi(argv[2]);
  int N=1<<n; int S=2*N; int *d=malloc(sizeof(int)*S); for(int i=0;i<S;i++)d[i]=1<<29;
  // state: mask = people on far side, bit side: 0 torch near, 1 far. index mask*2+side
  // Dial's algorithm buckets with max edge weight n
  int maxd=n*n*2+10; // bound
  // simple: since weights <= n, use bucket queue with circular? just use arrays of vectors
- int cap=1<<22; 
  int **bk=malloc(sizeof(int*)*(maxd+n+5)); int *bs=calloc(maxd+n+5,sizeof(int)),*bc=calloc(maxd+n+5,sizeof(int));
  #define PUSH(dd,x) do{ if(bs[dd]==bc[dd]){bc[dd]=bc[dd]?bc[dd]*2:16; bk[dd]=realloc(bc[dd]==16?NULL:bk[dd],sizeof(int)*bc[dd]);} bk[dd][bs[dd]++]=x;}while(0)
  for(int i=0;i<maxd+n+5;i++){bk[i]=NULL;}
@@ -24,4 +23,4 @@ int main(int argc,char**argv){n=atoi(argv[1]);c=atoi(argv[2]);
      if(D+w<d[ns]){d[ns]=D+w; PUSH(D+w,ns);} }
   }
  }
- printf("fail\n");}
+ printf("fail\n"); return 1;}
